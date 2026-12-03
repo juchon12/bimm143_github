@@ -1,0 +1,209 @@
+---
+title: "Class 5: Data Viz with ggplot"
+author: "Julia Chon (200096129)"
+format: pdf
+toc: TRUE
+---
+
+## Background
+
+There are many *graphic systems* in R for making plots and figures. These include **base R graphics** like the `plot()` and add-on pakcages like **ggplot2**.
+
+Let's compare how we make a simple graph with these two systems:
+
+We can use the in-built `cars` dataset:
+
+```{r}
+head(cars)
+```
+
+A base R plot: 
+
+```{r}
+plot(cars)
+```
+
+Now for **ggplot2**: 
+
+Before I can use ggplot2, I need to install it on my computer. To do this we can use the function `install.packages("ggplot2")`
+
+> **N.B** We never run an `install.packages()` in our quarto document (we run it on the R console) as it would re-install the package every time I render the document.
+
+Once installed, we need to load up the package into our R session. We do this with a `library()` call.
+
+```{r}
+# install.packages("ggplot2")
+library(ggplot2)
+ggplot(cars)
+```
+
+Every ggplot needs at least 3 inputs:
+
+- the **data** (a data.frame of the stuff we want to plot)
+- the **aesthetics** (how the data maps to the plot)
+- the **geometry** (how you want the plot drawn: points, lines, etc.)
+
+```{r}
+ggplot(cars) +
+  aes(x=speed, y=dist) +
+  geom_point()
+```
+
+## Let's add some features
+
+Let's add a trend line that shows the relationship between `speed` and `distance`:
+
+```{r}
+ggplot(cars) +
+  aes(x=speed, y=dist) +
+  geom_point() +
+  geom_smooth(method=lm, se=FALSE) +
+  theme_bw() +
+  labs(x="Speed (MPH)", 
+       y = "Stopping Distance (ft)",
+       title="Stopping Distance of Old Cars")
+```
+
+## Gene Expression Plot
+
+First we will read some expression data for the effects of a GLP-1 drug.
+
+```{r}
+url <- "https://bioboot.github.io/bimm143_S20/class-material/up_down_expression.txt"
+genes <- read.delim(url)
+head(genes)
+
+```
+
+
+>Q. Use the nrow() function to find out how many genes are in this dataset. What is your answer? 
+
+```{r}
+nrow(genes)
+```
+
+
+>Q. Use the colnames() function and the ncol() function on the genes data frame to find out what the column names are (we will need these later) and how many columns there are. How many columns did you find? 
+
+```{r}
+colnames(genes)
+ncol(genes)
+```
+
+>Q. Use the table() function on the State column of this data.frame to find out how many ‘up’ regulated genes there are. What is your answer? 
+
+```{r}
+table(genes$State)
+```
+
+
+> Q. Using your values above and 2 significant figures. What fraction of total genes is up-regulated in this dataset? 
+
+```{r}
+n.total <- nrow(genes)
+n.up <- sum(genes$State == "up")
+
+n.up/n.total
+
+round (n.up/n.total*100, 2)
+```
+
+
+
+```{r}
+ggplot(genes) +
+  aes(x=Condition1, y=Condition2, col=State) +
+  geom_point() +
+  scale_color_manual( values = c("blue", "grey", "red")) +
+  theme_bw()+
+  labs(x= "Control (no drug)",
+       y="Drug Treatment",
+       title="Gene Expression Changes Upon Drug Treatment")
+```
+
+## Going Further
+
+Here we read the famous "gapminder* dataset:
+
+```{r}
+# File location online
+url <- "https://raw.githubusercontent.com/jennybc/gapminder/master/inst/extdata/gapminder.tsv"
+
+gapminder <- read.delim(url)
+head(gapminder)
+```
+
+
+> Q. How many entries are in this dataset?
+
+```{r}
+nrow(gapminder)
+```
+
+> Q. How many different "country" values are in this dataset?
+
+```{r}
+table(gapminder$country)
+
+length(table(gapminder$country))
+
+length(unique(gapminder$country))
+```
+
+Let's make our first plot of `gdpPercap` vs `lifeExp`:
+
+```{r}
+ggplot(gapminder) +
+  aes(x=gdpPercap, y=lifeExp) +
+  geom_point(alpha = 0.5) 
+```
+
+Add more variables to `aes`
+
+```{r}
+ggplot(gapminder) +
+  aes(x=gdpPercap, y=lifeExp,
+      color=continent, size=pop) +
+  geom_point() 
+```
+
+One useful layer we can add to explore big datasets like this is called "facetting".
+
+```{r}
+ggplot(gapminder) +
+  aes(x=gdpPercap, y=lifeExp,
+      color=continent, size=pop) +
+  geom_point() +
+  facet_wrap(~continent)
+```
+
+
+### Limit to 1977 and 2007
+
+We can install and use the **dplyr** package to help us filter the full dataset  down to a smaller subset that only includes the years we want.
+
+First we need to run `install.packages("dplyr")` and then load it with `library(dplyr)`
+
+```{r}
+# install.packages("dplyr")
+library(dplyr)
+
+filter(gapminder, year==1977, country =="United States")
+
+filter(gapminder, year==2007, country =="United States")
+```
+
+> Q. Make a histogram of lifeExp and fill color by continent.
+
+```{r}
+ggplot(gapminder) +
+  aes(lifeExp, fill=continent) +
+  geom_histogram()
+```
+
+Create a boxplot 
+```{r}
+ggplot(gapminder) +
+  aes(lifeExp, fill=continent) +
+  geom_boxplot()
+```

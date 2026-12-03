@@ -1,0 +1,36 @@
+2026-11-03 19:46:57,511 Running on GPU
+2026-11-03 19:46:57,519 Found 5 citations for tools or databases
+2026-11-03 19:46:57,519 Query 1/1: HIV_dimer_6bc3a_0 (length 396)
+2026-11-03 19:47:00,910 Setting max_seq=508, max_extra_seq=1540
+2026-11-03 19:48:30,169 alphafold2_multimer_v3_model_1_seed_000 recycle=0 pLDDT=64.9 pTM=0.321 ipTM=0.142
+2026-11-03 19:49:06,736 alphafold2_multimer_v3_model_1_seed_000 recycle=1 pLDDT=67.9 pTM=0.335 ipTM=0.156 tol=7.02
+2026-11-03 19:49:44,335 alphafold2_multimer_v3_model_1_seed_000 recycle=2 pLDDT=67.9 pTM=0.329 ipTM=0.152 tol=2.24
+2026-11-03 19:50:21,524 alphafold2_multimer_v3_model_1_seed_000 recycle=3 pLDDT=69.2 pTM=0.349 ipTM=0.177 tol=1.22
+2026-11-03 19:50:21,526 alphafold2_multimer_v3_model_1_seed_000 took 196.8s (3 recycles)
+2026-11-03 19:50:58,941 alphafold2_multimer_v3_model_2_seed_000 recycle=0 pLDDT=69.7 pTM=0.39 ipTM=0.232
+2026-11-03 19:51:36,392 alphafold2_multimer_v3_model_2_seed_000 recycle=1 pLDDT=73.4 pTM=0.52 ipTM=0.399 tol=3.71
+2026-11-03 19:52:13,506 alphafold2_multimer_v3_model_2_seed_000 recycle=2 pLDDT=73.7 pTM=0.48 ipTM=0.344 tol=1.89
+2026-11-03 19:52:50,532 alphafold2_multimer_v3_model_2_seed_000 recycle=3 pLDDT=74.8 pTM=0.443 ipTM=0.297 tol=4.49
+2026-11-03 19:52:50,533 alphafold2_multimer_v3_model_2_seed_000 took 148.7s (3 recycles)
+2026-11-03 19:53:28,010 alphafold2_multimer_v3_model_3_seed_000 recycle=0 pLDDT=67.3 pTM=0.328 ipTM=0.149
+2026-11-03 19:54:05,420 alphafold2_multimer_v3_model_3_seed_000 recycle=1 pLDDT=73.4 pTM=0.449 ipTM=0.301 tol=5.65
+2026-11-03 19:54:42,825 alphafold2_multimer_v3_model_3_seed_000 recycle=2 pLDDT=73.9 pTM=0.424 ipTM=0.267 tol=0.656
+2026-11-03 19:55:20,200 alphafold2_multimer_v3_model_3_seed_000 recycle=3 pLDDT=73.4 pTM=0.424 ipTM=0.269 tol=0.788
+2026-11-03 19:55:20,201 alphafold2_multimer_v3_model_3_seed_000 took 149.4s (3 recycles)
+2026-11-03 19:55:57,842 alphafold2_multimer_v3_model_4_seed_000 recycle=0 pLDDT=65.2 pTM=0.305 ipTM=0.122
+2026-11-03 19:56:34,991 alphafold2_multimer_v3_model_4_seed_000 recycle=1 pLDDT=66.1 pTM=0.317 ipTM=0.139 tol=5.98
+2026-11-03 19:57:12,115 alphafold2_multimer_v3_model_4_seed_000 recycle=2 pLDDT=66.8 pTM=0.328 ipTM=0.15 tol=4.77
+2026-11-03 19:57:49,281 alphafold2_multimer_v3_model_4_seed_000 recycle=3 pLDDT=67.3 pTM=0.334 ipTM=0.153 tol=4.04
+2026-11-03 19:57:49,282 alphafold2_multimer_v3_model_4_seed_000 took 148.7s (3 recycles)
+2026-11-03 19:58:26,676 alphafold2_multimer_v3_model_5_seed_000 recycle=0 pLDDT=66.4 pTM=0.322 ipTM=0.143
+2026-11-03 19:59:03,811 alphafold2_multimer_v3_model_5_seed_000 recycle=1 pLDDT=67.5 pTM=0.341 ipTM=0.168 tol=5.84
+2026-11-03 19:59:40,896 alphafold2_multimer_v3_model_5_seed_000 recycle=2 pLDDT=65.9 pTM=0.324 ipTM=0.149 tol=3.76
+2026-11-03 20:00:17,960 alphafold2_multimer_v3_model_5_seed_000 recycle=3 pLDDT=65.8 pTM=0.363 ipTM=0.197 tol=2.96
+2026-11-03 20:00:17,961 alphafold2_multimer_v3_model_5_seed_000 took 148.4s (3 recycles)
+2026-11-03 20:00:18,416 reranking models by 'multimer' metric
+2026-11-03 20:00:18,416 rank_001_alphafold2_multimer_v3_model_2_seed_000 pLDDT=74.8 pTM=0.443 ipTM=0.297 ipSAE=A-B:0.194,A-C:0.00469,A-D:0.00479,B-C:0.00478,B-D:0.00468,C-D:0.179 pDockQ2=A-B:0.0565,A-C:0.0119,A-D:0.0118,B-C:0.0116,B-D:0.0119,C-D:0.0521
+2026-11-03 20:00:18,417 rank_002_alphafold2_multimer_v3_model_3_seed_000 pLDDT=73.4 pTM=0.424 ipTM=0.269 ipSAE=A-B:0.0819,A-C:0,A-D:0,B-C:0,B-D:0,C-D:0.067 pDockQ2=A-B:0.0204,A-C:0.0101,A-D:0.0095,B-C:0.0106,B-D:0.0099,C-D:0.0178
+2026-11-03 20:00:18,417 rank_003_alphafold2_multimer_v3_model_5_seed_000 pLDDT=65.8 pTM=0.363 ipTM=0.197 ipSAE=A-B:0.006,A-C:0,A-D:0,B-C:0.00447,B-D:0,C-D:0.00569 pDockQ2=A-B:0.0101,A-C:0.0086,A-D:0.01,B-C:0.0102,B-D:0.0083,C-D:0.0099
+2026-11-03 20:00:18,417 rank_004_alphafold2_multimer_v3_model_1_seed_000 pLDDT=69.2 pTM=0.349 ipTM=0.177 ipSAE=A-B:0.00541,A-C:0,A-D:0.00521,B-C:0.00513,B-D:0,C-D:0.00541 pDockQ2=A-B:0.0101,A-C:0.0089,A-D:0.0102,B-C:0.0105,B-D:0.0088,C-D:0.0098
+2026-11-03 20:00:18,417 rank_005_alphafold2_multimer_v3_model_4_seed_000 pLDDT=67.3 pTM=0.334 ipTM=0.153 ipSAE=A-B:0.00557,A-C:0,A-D:0.0046,B-C:0.00491,B-D:0,C-D:0.00562 pDockQ2=A-B:0.0102,A-C:0.0087,A-D:0.0096,B-C:0.0098,B-D:0,C-D:0.0102
+2026-11-03 20:00:20,115 Done

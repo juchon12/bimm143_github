@@ -1,0 +1,333 @@
+---
+title: "Class 07: Machine Learning 1"
+author: "Julia Chon (200096129)"
+format: pdf
+toc: TRUE
+---
+
+## Background
+
+Today we will explore some core machine learning methods that are very popular in bioinformatics. These include **clustering** and **dimensionality reduction**.
+
+## K-means
+
+The main function in "base R" for K-means clustering is called `kmeans()`.
+
+Before we go too deep, let's make up some "simple" data that we can cluster and know if we are getting good results or not. To do this, we can use the `rnorm()` function:
+
+```{r}
+rnorm(10)
+```
+```{r}
+hist(rnorm(1000))
+```
+
+Give me 30 points centered at -3 and a second set with a mean of +3.
+
+```{r}
+tmp <- c(rnorm(30, mean = -3), rnorm(30, mean = +3))
+ x <- cbind(tmp, rev(tmp))
+ plot(x)
+```
+
+Now try `kmeans()` on this input data `x`
+
+```{r}
+k <- kmeans(x, centers = 2)
+k
+```
+
+To get to the results we can use `k$size` to access each component results:
+
+> Q. How many points are in each cluster?
+
+```{r}
+k$size
+```
+
+> Q. What "component" of your results object details cluster membership?
+
+```{r}
+k$cluster
+```
+
+> Q. What "component" of your results object details cluster centers?
+
+```{r}
+k$centers
+```
+
+> Q. Make a results figure of our data with points colored by cluster along with cluster centers.
+
+```{r}
+plot(x, col = c("red", "black"))
+```
+
+```{r}
+plot(x, col=k$cluster)
+points(k$centers, col="blue", pch =15)
+```
+
+> Q. Run `kmeans` again and cluster into 4 clusters producing a results figure with points colored by cluster and showing the cluster centers.
+
+```{r}
+k2 <- kmeans(x, centers = 4)
+plot(x, col=k2$cluster)
+points(k2$centers, col="blue", pch =15)
+```
+
+> **NB** You need to tell k-means the number of clusters (i.e. set `centers` = 2)!!
+
+One approach is to try diifferent values for `centers` and then pick the best one.
+
+```{r}
+ans <- NULL
+
+for(i in 1:10){
+  #cat(i, "\n")
+ km <- kmeans(x, centers=i) 
+ ans <- c(ans, km$tot.withinss)
+}
+
+```
+
+```{r}
+plot(ans, typ="o", 
+  xlab="Number of Clusters",
+  ylab="Total Sum of Squares Distance")
+```
+
+## Hierarchial Clustering
+
+The main function in "base R" for **Hierarchial Clustering** is called `hclust()`. This function does not take your "raw" data for clustering. We must first build a "distance matrix" from your data and pass that as an input for `hclust()`.
+
+```{r}
+d <- dist(x)
+hc <- hclust(d)
+hc
+```
+```{r}
+plot(hc)
+abline(h=8, col="red")
+```
+
+Once we have our `hclust()` object (our "tree"), we can "cut" the tree to reveal the clustering pattern:
+
+```{r}
+cutree(hc, h=8)
+```
+
+You can use either `h` or `k` arguments to `cutree()`.
+
+```{r}
+cutree(hc, k=4)
+```
+
+> Q. Make a plot of input data `x`  with your clusters from `hclust()` (i.e. colored by cluster membership from cutting the tree).
+
+```{r}
+grps <- cutree(hc, h=8)
+plot(x, col=grps)
+```
+
+
+
+
+## Principal Component Analysis: PCA
+
+PCA is a dimensionality reduction method that is popular for revealing patterns in compex datasets.
+
+### Analysis of UK food data
+
+Let's look at some data on eating habits of people from the UK to see if there are patterns and trends that have some regions being distinct from others. 
+
+### Data import
+The data is made available in CSV format so we can use `read.csv()`:
+
+```{r}
+#input file
+url <- "https://tinyurl.com/UK-foods"
+x <- read.csv(url)
+```
+
+> Q1. How many rows and columns are in your new data frame named x? What R functions could you use to answer this questions?
+
+```{r}
+nrow(x)
+ncol(x)
+dim(x)
+```
+
+```{r}
+#preview the first 6 rows
+head(x)
+```
+
+```{r}
+#set proper row names
+rownames(x) <- x[,1]
+x <- x[,-1]
+head(x)
+```
+
+```{r}
+#check dimensions again
+dim(x)
+```
+
+```{r}
+#alternative way to set correct row names
+x <- read.csv(url, row.names=1)
+head(x)
+```
+
+> Q2. Which approach to solving the ‘row-names problem’ mentioned above do you prefer and why? Is one approach more robust than another under certain circumstances?
+
+The second approach is preferable because it is simpler and uses less lines of code. However, the first approach is more robust as you can look at the data before deciding which column to use as row names. 
+
+Some plots:
+
+```{r}
+#Using base R
+barplot(as.matrix(x), beside=T, col=rainbow(nrow(x)))
+```
+
+> Q3. Changing what optional argument in the above barplot() function results in the following plot?
+
+Changing the argument `beside` to equal F results in the following plot.
+
+```{r}
+barplot(as.matrix(x), beside=F, col=rainbow(nrow(x)))
+```
+
+### Using ggplot and the need for “tidy” data
+
+```{r}
+library(tidyr)
+
+# Convert data to long format for ggplot with `pivot_longer()`
+x_long <- x |> 
+          tibble::rownames_to_column("Food") |> 
+          pivot_longer(cols = -Food, 
+                       names_to = "Country", 
+                       values_to = "Consumption")
+
+dim(x_long)
+
+head(x_long)
+```
+
+Create a group bar plot
+```{r}
+library(ggplot2)
+
+ggplot(x_long) +
+  aes(Country, Consumption, fill = Food) +
+  geom_col(position = "dodge") +
+  theme_bw()
+```
+
+> Q4: Changing what optional argument in the above ggplot() code results in a stacked barplot figure?
+
+```{r}
+ggplot(x_long) +
+  aes(Country, Consumption, fill = Food) +
+  geom_col(position = "stack") +
+  theme_bw()
+```
+
+
+### Pair plots and heatmaps
+
+One plot that can be useful for relatively small datasets is a `pairs()` plot.
+
+> Q5: We can use the pairs() function to generate all pairwise plots for our countries. Can you make sense of the following code and resulting figure? What does it mean if a given point lies on the diagonal for a given plot?
+
+The `pairs()` function creates scatterplots comparing the consumption of different foods across countries. The `rainbow()` function assigns different colors to each country, and `pch`=16 makes the points solid circles. If a point lies on the diagonal line in a scatterplot, it means that the country consumes equal amounts of the two foods being compared.
+
+```{r}
+pairs(x, col=rainbow(nrow(x)), pch=16)
+```
+
+> **Key point**: Even relatively small datasets can prove challenging to interpret
+
+Given that it is quite difficult to make sense of even this relatively small data set. Hopefully, we can clearly see that a powerful analytical method is absolutely necessary if we wish to observe trends and patterns in larger datasets.
+
+### Heatmaps
+
+```{r}
+library(pheatmap)
+
+pheatmap(as.matrix(x))
+```
+
+> Q6. Based on the pairs and heatmap figures, which countries cluster together and what does this suggest about their food consumption patterns? Can you easily tell what the main differences between N. Ireland and the other countries of the UK in terms of this data-set?
+
+Based on the pairs and heatmap figures, England and Wales cluster together, suggesting that they have food consumption patterns. We can easily tell that compared to other countries of the U.K. within this dataset, N. Ireland consumes more fresh potatoes and less fresh fruit. 
+
+## PCA to the rescue!
+
+The main function in "base R" for PCA is called `prcomp()`:
+This function will require the transpose of our dataset.
+
+```{r}
+# Use the prcomp() PCA function 
+pca <- prcomp(t(x))
+```
+
+We can see how well our PCA results are doing in terms of the *variance captured* from the original data in each PC.
+```{r}
+summary(pca)
+```
+
+I can see what is in my `pca` result object by:
+```{r}
+attributes(pca)
+```
+
+Of these `pca$x` is our main result. We can use it to make a results figure often called a PCA plot (or score-plot).
+```{r}
+pca$x
+```
+> Q7. Complete the code below to generate a plot of PC1 vs PC2
+
+```{r}
+library(ggplot2)
+
+# Plot PC1 vs PC2 with ggplot
+ggplot(pca$x) +
+  aes(PC1, PC2) +
+  geom_point()
+```
+
+> Q8. Customize your plot so that the colors of the country names match the colors in our UK and Ireland map and table at start of this document.
+
+```{r}
+ggplot(pca$x) +
+  aes(PC1, PC2) +
+  geom_point(col=c("orange","red", "blue", "green"))
+```
+
+
+A "loadings" plot can show us how the original dimensions/variables contribute to our new PC axis. This is detailed in the `pca$rotation` component of our result object. 
+
+```{r}
+pca$rotation
+```
+
+```{r}
+ggplot(pca$rotation) +
+  aes(PC1,rownames(pca$rotation)) +
+  geom_col()
+```
+
+> Q9: Generate a similar ‘loadings plot’ for PC2. What two food groups feature prominantely and what does PC2 maninly tell us about?
+
+Soft drinks and fresh potatoes are featured prominantly. PC2 mainly tells us about the differences in consumption patterns between countries, particularly between those that consume more fresh potatoes and those that consume more soft drinks.
+
+```{r}
+ggplot(pca$rotation) +
+  aes(PC2,rownames(pca$rotation)) +
+  geom_col()
+```
+

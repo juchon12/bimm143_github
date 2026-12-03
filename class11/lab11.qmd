@@ -1,0 +1,262 @@
+---
+title: "Lab 11: Alphafold Analysis"
+author: "Julia Chon (200096129)"
+format: pdf
+toc: TRUE
+---
+
+We ran 3 Alphafold2 predictions:
+
+- HIV-PR_monomer
+- HIV-PR_dimer
+- My Find-A-Gene protein sequence
+
+Here we analyze the resulting models and make some diagnostic plots that inform on models reliability.
+
+## 1. HIV-PR Monomer
+
+### Read the AF models
+
+```{r}
+pdb_files <- list.files(path="HIV_monomer_94b5b/",
+           full.name = T, 
+           pattern = ".pdb")
+```
+
+```{r}
+library(bio3d)
+
+pdbs <- pdbaln(pdb_files, fit = TRUE, exefile="msa")
+pdbs
+```
+
+### RMSD
+
+```{r}
+rd <- rmsd(pdbs, fit=T)
+range(rd)
+```
+Add a heatmap display
+
+```{r}
+library(pheatmap)
+
+colnames(rd) <- paste0("m",1:5)
+rownames(rd) <- paste0("m",1:5)
+pheatmap(rd)
+```
+
+### RMSF
+How far apart each amino acid is across all 5 Alphafold models
+
+```{r}
+core <- core.find(pdbs)
+core.inds <- print(core, vol=0.5)
+xyz <- pdbfit(pdbs, core.inds, outpath="corefit_structures")
+```
+
+```{r}
+rf <- rmsf(pdbs$xyz)
+plot.bio3d(rf)
+```
+
+### Residue Conservation
+
+```{r}
+aln_file <- list.files(path="HIV_monomer_94b5b/",
+                       pattern=".a3m$",
+                        full.names = TRUE)
+```
+
+```{r}
+aln <- read.fasta(aln_file[1], to.upper = TRUE)
+```
+
+we can score residue conservation in he alignment with the `conserv()` function
+```{r}
+sim <- conserv(aln)
+```
+
+```{r}
+plotb3(sim, typ="h")
+```
+
+```{r}
+con <- consensus(aln, cutoff =0.9)
+con$seq
+```
+```{r}
+m1.pdb <- read.pdb(pdb_files[1])
+occ <- vec2resno(sim[1:99], m1.pdb$atom$resno)
+write.pdb(m1.pdb, o=occ, file="m1_conserv.pdb")
+```
+
+
+### pLDDT & PAE score plots
+
+```{r}
+plotb3(pdbs$b[1,], typ="l", lwd=2)
+points(pdbs$b[2,], typ="l", col="red")
+points(pdbs$b[3,], typ="l", col="blue")
+points(pdbs$b[4,], typ="l", col="darkgreen")
+points(pdbs$b[5,], typ="l", col="orange")
+abline(v=100, col="gray")
+```
+
+
+## 2. HIV-PR Dimer
+
+### Read the AF models
+```{r}
+pdb_files2 <- list.files(path="HIV_dimer_6bc3a_0",
+           full.name = T, 
+           pattern = ".pdb")
+```
+
+```{r}
+library(bio3d)
+
+pdbs2 <- pdbaln(pdb_files2, fit = TRUE, exefile="msa")
+pdbs2
+```
+
+### RMSD
+```{r}
+rd2 <- rmsd(pdbs2, fit=T)
+range(rd2)
+```
+```{r}
+library(pheatmap)
+
+colnames(rd2) <- paste0("m",1:5)
+rownames(rd2) <- paste0("m",1:5)
+pheatmap(rd2)
+```
+
+### RMSF
+```{r}
+rf2 <- rmsf(pdbs2$xyz)
+plot.bio3d(rf2)
+```
+
+### Residue Conservation
+
+```{r}
+aln_file2 <- list.files(path="HIV_dimer_6bc3a_0",
+                       pattern=".a3m$",
+                        full.names = TRUE)
+```
+
+```{r}
+aln2 <- read.fasta(aln_file2[1], to.upper = TRUE)
+```
+
+we can score residue conservation in he alignment with the `conserv()` function
+```{r}
+sim2 <- conserv(aln2)
+```
+
+```{r}
+plotb3(sim2, typ="h")
+```
+```{r}
+con2 <- consensus(aln2, cutoff =0.9)
+con2$seq
+```
+
+```{r}
+m1.pdb2 <- read.pdb(pdb_files2[1])
+occ2 <- vec2resno(sim2[1:396], m1.pdb2$atom$resno)
+write.pdb(m1.pdb2, o=occ2, file="m1_conserv.pdb2")
+```
+
+### pLDDT & PAE score plots
+
+```{r}
+plotb3(pdbs2$b[1,], typ="l", lwd=2)
+points(pdbs2$b[2,], typ="l", col="red")
+points(pdbs2$b[3,], typ="l", col="blue")
+points(pdbs2$b[4,], typ="l", col="darkgreen")
+points(pdbs2$b[5,], typ="l", col="orange")
+abline(v=100, col="gray")
+```
+
+## 3. Find a gene protein
+### Read the AF models
+
+```{r}
+pdb_files3 <- list.files(path="find_a_gene_a8307",
+           full.name = T, 
+           pattern = ".pdb")
+```
+
+```{r}
+library(bio3d)
+
+pdbs3 <- pdbaln(pdb_files3, fit = TRUE, exefile="msa")
+pdbs3
+```
+
+### RMSD
+
+```{r}
+rd3 <- rmsd(pdbs3, fit=T)
+range(rd3)
+```
+Add a heatmap display
+
+```{r}
+library(pheatmap)
+
+colnames(rd3) <- paste0("m",1:5)
+rownames(rd3) <- paste0("m",1:5)
+pheatmap(rd3)
+```
+
+### RMSF
+```{r}
+rf3 <- rmsf(pdbs3$xyz)
+plot.bio3d(rf3)
+```
+
+### Residue Conservation
+
+```{r}
+aln_file3 <- list.files(path="find_a_gene_a8307",
+                       pattern=".a3m$",
+                        full.names = TRUE)
+```
+
+```{r}
+aln3 <- read.fasta(aln_file3[1], to.upper = TRUE)
+```
+
+we can score residue conservation in he alignment with the `conserv()` function
+```{r}
+sim3 <- conserv(aln3)
+```
+
+```{r}
+plotb3(sim3, typ="h")
+```
+```{r}
+con3 <- consensus(aln3, cutoff =0.9)
+con3$seq
+```
+
+```{r}
+m1.pdb3 <- read.pdb(pdb_files3[1])
+occ3 <- vec2resno(sim2[1:140], m1.pdb3$atom$resno)
+write.pdb(m1.pdb3, o=occ3, file="m1_conserv.pdb3")
+```
+
+### pLDDT & PAE score plots
+
+```{r}
+plotb3(pdbs3$b[1,], typ="l", lwd=2)
+points(pdbs3$b[2,], typ="l", col="red")
+points(pdbs3$b[3,], typ="l", col="blue")
+points(pdbs3$b[4,], typ="l", col="darkgreen")
+points(pdbs3$b[5,], typ="l", col="orange")
+abline(v=100, col="gray")
+```
