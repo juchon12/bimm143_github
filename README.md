@@ -11,7 +11,7 @@ My classwork from [BIMM143 FA26](https://bioboot.github.io/bimm143_F26/).
 - Class 10: [Project: Candy mini-project](class10/lab10)
 - Class 11: [Structural Bioinformatics (pt2 AlphaFold)](class11/lab11)
 - Class 12: [Transcriptomics, RNA-Seq analysis, and the interpretation of gene lists](class12/lab12)
-- Class 13: [Project: RNA-Seq mini project](class13/lab13_miniproject)
+- Class 13: [Project: RNA-Seq mini project](class13_mini_project/lab13_miniproject)
 - Class 14: Hands-on with Git and GitHub
 - Class 15: [Essential UNIX for bioinformatics](class15/lab15)
 - Class 16: [Analyzing sequencing data in the cloud](class16/class16)
