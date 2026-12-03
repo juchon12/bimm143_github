@@ -14,3 +14,8 @@ My classwork from [BIMM143 FA26](https://bioboot.github.io/bimm143_F26/).
 - Class 13: [Project: RNA-Seq mini project]()
 - Class 14: [Hands-on with Git and GitHub]()
 - Class 15: [Essential UNIX for bioinformatics]()
+- Class 16: [Analyzing sequencing data in the cloud]()
+- Class 17: [Genome informatics and high throughput sequencing]()
+- Class 18: Thanksgiving
+- Class 19: [Project: Investigating pertussis resurgence mini-project]()
+- Class 20: Portfolio
